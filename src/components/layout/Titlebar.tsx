@@ -12,7 +12,7 @@ const Titlebar = () => {
         data-tauri-drag-region="deep"
         className="flex justify-between items-center h-10 w-full "
         >
-        <div className="flex items-center text-sm font-bold ml-1">
+        <div className="flex items-center text-sm font-semibold ml-1">
             <img src={flintlogo} alt="Flint Logo" className="h-6" />
             <span>Flint</span>
         </div>

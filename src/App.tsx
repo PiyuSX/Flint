@@ -1,8 +1,11 @@
+import Sidebar from "./components/layout/Sidebar"
+
 
 const App = () => {
   return (
-    <div>
-        Flint Demoo lol yay SHit holy I'm making a desktop app
+    <div className="flex flex-1 min-h-0">
+      <Sidebar />
+      
     </div>
   )
 }

@@ -4,6 +4,7 @@ import App from "./App";
 import "./styles.css";
 import Titlebar from "./components/layout/Titlebar"
 
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Titlebar />

@@ -1,15 +1,37 @@
 @import "tailwindcss";
 
+:root {
+  --bg-main: #09090b;
+  --bg-sidebar: #0f0f12;
+  --bg-panel: #18181b;
+  --bg-input: #202024;
+  --bg-hover: #27272a;
+
+  --border-color: #3f3f46;
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faded: #71717a;
+  --text-disabled: #52525b;
+
+  --accent: #f97316;
+}
+
 body {
   margin: 0;
-  background: #09090b;
-  color: white;
+  background: var(--bg-main);
+  color: var(--text-primary);
   font-family: Arial, sans-serif;
 }
 
-/* Tailwind didn't worked on the Codicon */
 
-.titlebar-icon.codicon[class*="codicon-"] {
-  font-size: 15px;
-  -webkit-text-stroke: 0.4px currentColor;
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
 }
