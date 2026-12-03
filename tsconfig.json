@@ -1,10 +1,12 @@
 {
   "compilerOptions": {
+    "jsx": "react-jsx",
     "target": "ES2020",
     "useDefineForClassFields": true,
     "module": "ESNext",
     "lib": ["ES2020", "DOM"],
     "skipLibCheck": true,
+
 
     /* Bundler mode */
     "moduleResolution": "bundler",
