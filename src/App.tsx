@@ -1,5 +1,5 @@
 import Sidebar from "./components/layout/Sidebar"
-import RequestBuilder from "./components/workspace/RequestBuilder"
+import RequestTabs from "./components/workspace/RequestTabs"
 
 
 const App = () => {
@@ -7,7 +7,7 @@ const App = () => {
     <div className="flex flex-1 min-h-0">
       <Sidebar />
       <main>
-        <RequestBuilder />
+        <RequestTabs />
       </main>
     </div>
   )
