@@ -1,14 +1,18 @@
 import { LuPlus, LuX } from "react-icons/lu";
+import { useState } from "react";
 
 const RequestTabs = () => {
 
+  const [activeTab, setActiveTab] = useState<number>(1)
+
 
 const tempTabs = [
-  { method: "GET", url: "http://localhost:3000/" },
-  { method: "POST", url: "http://localhost:3000/" },
-  { method: "PUT", url: "http://localhost:3000/" },
-  { method: "PATCH", url: "http://localhost:3000/" },
-  { method: "DELETE", url: "http://localhost:3000/" },
+  { id: 1, method: "GET", url: "http://localhost:3000/" },
+  { id: 2, method: "POST", url: "http://localhost:3000/" },
+  { id: 3, method: "PUT", url: "http://localhost:3000/" },
+  { id: 4, method: "PATCH", url: "http://localhost:3000/" },
+  { id: 5, method: "DELETE", url: "http://localhost:3000/" },
+  
 ]
 
 
@@ -22,13 +26,24 @@ const tempTabs = [
 
 
   return (
-    <div className="flex gap-4 m-4">
+    <div className="flex  relative w-full ">
+     <div className="absolute top-11 -left-65  border-b-[0.5px] w-screen border-(--border-color) mx-3" />
       {tempTabs.map((tab) => (
-        <div key={tab.method} className="flex gap-1 items-center relative group cursor-pointer">
-          
-          <p className={`text-[0.7rem] font-bold ${methodColour[tab.method]}`}>{tab.method}</p>
+        <div 
+        onClick={() => setActiveTab(tab.id)}
+        key={tab.id} 
+        className={`flex gap-2 items-center relative group cursor-pointer shrink-0 px-3  border-r border-(--border-color) py-3 ${activeTab === tab.id ? "bg-(--bg-panel)" : ""}`} >
+          {activeTab === tab.id && 
+          <>
+            <div className="absolute border-t-2 border-(--accent) w-full top-0 left-0" />
+            <div className="absolute border-b border-(--bg-panel) w-full  bottom-0 left-0" />
+          </>
+          }
 
-          <div className="max-w-32 overflow-hidden "
+
+          <p className={`px-1.5 py-0.5 rounded bg-current/10 shadow-[0_0_12px_currentColor]/10 text-[0.7rem] font-bold ${methodColour[tab.method]}`}>{tab.method}</p>
+
+          <div className="max-w-32 overflow-hidden"
                style={{
                 maskImage: "linear-gradient(to right,black 85%, transparent 100%)",
                 WebkitMaskImage: "linear-gradient(to right, black 85%, transparent 100%)"
@@ -38,15 +53,17 @@ const tempTabs = [
               {tab.url}
             </p>
           </div>
-          <div className="absolute right-0 bg- py-0.5 px-1 rounded-sm hover:bg-(--bg-hover) opacity-0 group-hover:opacity-100">
+          <div className={`absolute right-0 bg- py-0.5 px-1 rounded-sm hover:bg-(--bg-hover) opacity-0 group-hover:opacity-100  mr-1 ${activeTab == tab.id ? "bg-(--bg-panel)" : "bg-(--bg-main)"}`}>
             <LuX size={14} strokeWidth={1.6} />
           </div>
         </div>
       ))}
+      <div className="hover:bg-(--bg-hover) p-1 ml-2 rounded-sm cursor-pointer my-auto">
+        <LuPlus size={18} strokeWidth={1.8}  />
+      </div>
+     
     </div>
   )
 }
 
 export default RequestTabs
-
-

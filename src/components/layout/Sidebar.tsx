@@ -12,7 +12,7 @@ const Sidebar = () => {
 
   return (
     <div
-      className={`bg-(--bg-sidebar) p-3 border-r-[0.5px] border-(--border-color) flex flex-col transition-all duration-200 ${
+      className={`bg-(--bg-sidebar) p-4 border-r-[0.5px] border-(--border-color) flex flex-col transition-all duration-200 ${
         isOpen ? "w-61" : "w-12"
       }`}
     >
