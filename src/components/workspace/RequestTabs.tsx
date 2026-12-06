@@ -1,19 +1,14 @@
 import { LuPlus, LuX } from "react-icons/lu";
-import { useState } from "react";
+import { useWorkspaceStore } from "../../store/useWorkspaceStore";
 
 const RequestTabs = () => {
 
-  const [activeTab, setActiveTab] = useState<number>(1)
 
-
-const tempTabs = [
-  { id: 1, method: "GET", url: "http://localhost:3000/" },
-  { id: 2, method: "POST", url: "http://localhost:3000/" },
-  { id: 3, method: "PUT", url: "http://localhost:3000/" },
-  { id: 4, method: "PATCH", url: "http://localhost:3000/" },
-  { id: 5, method: "DELETE", url: "http://localhost:3000/" },
-  
-]
+  const tabs = useWorkspaceStore((state) => state.tabs)
+  const activeTab = useWorkspaceStore((state) => state.activeTab)
+  const setActiveTab = useWorkspaceStore((state) => state.setActiveTab)
+  const addTab = useWorkspaceStore((state) => state.addTab)
+  const closeTab = useWorkspaceStore((state) => state.closeTab)
 
 
  const methodColour: Record<string, string> = {
@@ -23,12 +18,13 @@ const tempTabs = [
   PATCH: "text-purple-500",
   DELETE: "text-rose-500"
  }
-
+ 
+ 
 
   return (
     <div className="flex  relative w-full ">
      <div className="absolute top-11 -left-65  border-b-[0.5px] w-screen border-(--border-color) mx-3" />
-      {tempTabs.map((tab) => (
+      {tabs.map((tab) => (
         <div 
         onClick={() => setActiveTab(tab.id)}
         key={tab.id} 
@@ -50,7 +46,7 @@ const tempTabs = [
                }}
           >
             <p className="text-[0.7rem] font-extralight whitespace-nowrap">
-              {tab.url}
+              {tab.name || tab.url || "New Request\u00A0\u00A0"}
             </p>
           </div>
           <div className={`absolute right-0 bg- py-0.5 px-1 rounded-sm hover:bg-(--bg-hover) opacity-0 group-hover:opacity-100  mr-1 ${activeTab == tab.id ? "bg-(--bg-panel)" : "bg-(--bg-main)"}`}>
