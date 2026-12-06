@@ -1,5 +1,6 @@
 import { LuPlus, LuX } from "react-icons/lu";
 import { useWorkspaceStore } from "../../store/useWorkspaceStore";
+import { HTTP_METHODS } from "../../constants/http";
 
 const RequestTabs = () => {
 
@@ -10,21 +11,17 @@ const RequestTabs = () => {
   const addTab = useWorkspaceStore((state) => state.addTab)
   const closeTab = useWorkspaceStore((state) => state.closeTab)
 
-
- const methodColour: Record<string, string> = {
-  GET: "text-emerald-500",
-  POST: "text-amber-500",
-  PUT: "text-blue-500",
-  PATCH: "text-purple-500",
-  DELETE: "text-rose-500"
- }
  
  
 
   return (
     <div className="flex  relative w-full ">
-     <div className="absolute top-11 -left-65  border-b-[0.5px] w-screen border-(--border-color) mx-3" />
-      {tabs.map((tab) => (
+     <div className="absolute top-11 border-b-[0.5px] w-full border-(--border-color) " />
+      {tabs.map((tab) => {
+        const methodInfo = HTTP_METHODS.find(
+          (item) => item.method === tab.method
+        )
+        return (
         <div 
         onClick={() => setActiveTab(tab.id)}
         key={tab.id} 
@@ -37,7 +34,7 @@ const RequestTabs = () => {
           }
 
 
-          <p className={`px-1.5 py-0.5 rounded bg-current/10 shadow-[0_0_12px_currentColor]/10 text-[0.7rem] font-bold ${methodColour[tab.method]}`}>{tab.method}</p>
+          <p className={`px-1.5 py-0.5 rounded bg-current/10 shadow-[0_0_12px_currentColor]/10 text-[0.7rem] font-bold ${methodInfo?.color ?? ""}`}>{tab.method}</p>
 
           <div className="max-w-32 overflow-hidden"
                style={{
@@ -53,7 +50,7 @@ const RequestTabs = () => {
             <LuX size={14} strokeWidth={1.6} />
           </div>
         </div>
-      ))}
+      )})}
       <div className="hover:bg-(--bg-hover) p-1 ml-2 rounded-sm cursor-pointer my-auto">
         <LuPlus size={18} strokeWidth={1.8}  />
       </div>

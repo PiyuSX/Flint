@@ -1,13 +1,16 @@
 import Sidebar from "./components/layout/Sidebar"
 import RequestTabs from "./components/workspace/RequestTabs"
+import RequestBar from "./components/workspace/RequestBar"
+
 
 
 const App = () => {
   return (
-    <div className="flex flex-1 min-h-0">
+    <div className="flex flex-1 min-h-0 min-w-0">
       <Sidebar />
-      <main>
+      <main className="flex flex-1 min-w-0 flex-col">
         <RequestTabs />
+        <RequestBar />
       </main>
     </div>
   )
