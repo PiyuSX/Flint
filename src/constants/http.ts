@@ -3,7 +3,7 @@ export const HTTP_METHODS = [
     {method: "POST", color: "text-amber-500"},
     {method: "PUT", color: "text-blue-500"},
     {method: "PATCH", color: "text-purple-500"},
-    {method: "DELETE", color: "text-purple-500"}
+    {method: "DELETE", color: "text-rose-500"}
 
 ] as const;
 
