@@ -15,9 +15,9 @@ const RequestTabs = () => {
  
 
   return (
-    <div className="flex  relative w-full ">
+    <div className="flex  relative w-full min-h-11.25 items-stretch">
      <div className="absolute top-11 border-b-[0.5px] w-full border-(--border-color) " />
-      {tabs.map((tab) => {
+      {tabs.map((tab, index) => {
         const methodInfo = HTTP_METHODS.find(
           (item) => item.method === tab.method
         )
@@ -42,18 +42,34 @@ const RequestTabs = () => {
                 WebkitMaskImage: "linear-gradient(to right, black 85%, transparent 100%)"
                }}
           >
-            <p className="text-[0.7rem] font-extralight whitespace-nowrap">
+            <p className="text-[0.7rem]  whitespace-nowrap font-semibold">
               {tab.name || tab.url || "New Request\u00A0\u00A0"}
             </p>
           </div>
-          <div className={`absolute right-0 bg- py-0.5 px-1 rounded-sm hover:bg-(--bg-hover) opacity-0 group-hover:opacity-100  mr-1 ${activeTab == tab.id ? "bg-(--bg-panel)" : "bg-(--bg-main)"}`}>
+          <div 
+          onClick={(e) => {
+            e.stopPropagation()
+           
+            if (activeTab === tab.id) {
+              const nextTab = tabs[index + 1] ?? tabs[index - 1]
+
+              closeTab(tab.id)
+              setActiveTab(nextTab?.id ?? null)
+            } else {
+              closeTab(tab.id)
+            }
+            
+          }}
+          className={`absolute right-0 bg- py-0.5 px-1 rounded-sm hover:bg-(--bg-hover) opacity-0 group-hover:opacity-100  mr-1 ${activeTab == tab.id ? "bg-(--bg-panel)" : "bg-(--bg-main)"}`}>
             <LuX size={14} strokeWidth={1.6} />
           </div>
         </div>
       )})}
-      <div className="hover:bg-(--bg-hover) p-1 ml-2 rounded-sm cursor-pointer my-auto">
+      <button 
+      onClick={addTab}
+      className="hover:bg-(--bg-hover) p-1 ml-2 rounded-sm cursor-pointer my-auto">
         <LuPlus size={18} strokeWidth={1.8}  />
-      </div>
+      </button>
      
     </div>
   )

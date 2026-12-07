@@ -10,7 +10,7 @@ const Titlebar = () => {
   return (
     <div 
         data-tauri-drag-region="deep"
-        className="flex justify-between items-center h-10 w-full border-b-[0.5px] border-(--border-color) bg-(--bg-sidebar) px-2"
+        className="flex justify-between items-center h-10 w-full border-b-[0.5px] border-(--border-color) bg-(--bg-sidebar)"
         >
         <div className="flex items-center text-sm font-semibold ml-1">
             <img src={flintlogo} alt="Flint Logo" className="h-6" />

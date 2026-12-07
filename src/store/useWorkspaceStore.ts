@@ -1,4 +1,5 @@
 import { create } from "zustand"
+import { persist } from "zustand/middleware";
 
 type RequestTab = {
     id: string;
@@ -10,59 +11,51 @@ type RequestTab = {
 type WorkspaceStore = {
     tabs: RequestTab[];
     activeTab: string | null
-    setActiveTab: (id: string) => void;
+    setActiveTab: (id: string | null) => void;
     addTab: () => void;
     closeTab: (id: string) => void;
 }
 
-export const useWorkspaceStore = create<WorkspaceStore>((set) => ({
-    tabs: [
-        {id: "fgfgfgfffffgf",
-         name: "New Request\u00A0\u00A0",
-         method: "POST",
-         url: ""
-        },
-        {id: "fgfgggfgfffff",
-         name: "New Request\u00A0\u00A0",
-         method: "POST",
-         url: ""
-        },
-        {id: "fgfgfggfffffffgf",
-         name: "New Request\u00A0\u00A0",
-         method: "POST",
-         url: ""
-        }
-    ],
-    activeTab: null,
+export const useWorkspaceStore = create<WorkspaceStore>()(
+    persist(
+        (set) => ({
+        tabs: [],
+        activeTab: null,
+    
+        setActiveTab: (id: string | null) => set({ activeTab: id}),
+    
+        addTab: () =>
+            set((state) => {
+                const id = crypto.randomUUID()
+    
+                return {
+                    tabs: [...state.tabs, {
+                        id,
+                        name: "New Request\u00A0\u00A0",
+                        method: "GET",
+                        url: ""
+                    }],
+                    activeTab: id
+                }
+            }),
+    
+            closeTab: (id) => set((state) => {
+                const tabs = state.tabs.filter((tab) => tab.id !== id);
+    
+                return {
+                    tabs,
+                    activeTab:
+                     state.activeTab === id ? tabs[tabs.length - 1]?.id ?? null
+                     : state.activeTab
+    
+                }
+            })
+    }),
+    {
+     name: "flint-workspace"   
+    }
 
-    setActiveTab: (id) => set({ activeTab: id}),
-
-    addTab: () =>
-        set((state) => {
-            const id = crypto.randomUUID()
-
-            return {
-                tabs: [...state.tabs, {
-                    id,
-                    name: null,
-                    method: "GET",
-                    url: ""
-                }],
-                activeTab: id
-            }
-        }),
-
-        closeTab: (id) => set((state) => {
-            const tabs = state.tabs.filter((tab) => tab.id !== id);
-
-            return {
-                tabs,
-                activeTab:
-                 state.activeTab === id ? tabs[tabs.length - 1]?.id ?? null
-                 : state.activeTab
-
-            }
-        })
-}))
+    )
+)
 
 
