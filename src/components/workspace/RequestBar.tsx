@@ -3,13 +3,21 @@ import { useState } from "react";
 import { HTTP_METHODS } from "../../constants/http";
 import { useWorkspaceStore } from "../../store/useWorkspaceStore";
 import { invoke } from "@tauri-apps/api/core";
+import { useResponseStore } from "../../store/useResponseStore";
 
 
+type ApiResponse = {
+  status: number,
+  body: string,
+}
 
 const RequestBar = () => {
+  const saveResponse = useResponseStore((state) => state.saveResponse)
+
   const tabs = useWorkspaceStore((state) => state.tabs);
   const activeTab = useWorkspaceStore((state) => state.activeTab);
   const updateTab = useWorkspaceStore((state) => state.updateTab);
+
 
   const currentTab = tabs.find((tab) => tab.id === activeTab);
 
@@ -25,12 +33,13 @@ const RequestBar = () => {
     if (!currentTab || !currentTab.url.trim()) return
 
     try {
-      const result = await invoke("send_http_request", {
+      const result = await invoke<ApiResponse>("send_http_request", {
         method: currentTab.method,
         url: currentTab.url
       })
 
-      console.log("Flint Response Worked🥳: ", result)
+      saveResponse(currentTab.id, result)
+      
     } catch (error) {
       console.error("Req Failed:", error)
     }

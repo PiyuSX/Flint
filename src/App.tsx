@@ -1,6 +1,7 @@
 import Sidebar from "./components/layout/Sidebar"
 import RequestTabs from "./components/workspace/RequestTabs"
 import RequestBar from "./components/workspace/RequestBar"
+import ResponsePanel from "./components/workspace/ResponsePanel"
 
 
 
@@ -11,6 +12,7 @@ const App = () => {
       <main className="flex flex-1 min-w-0 flex-col">
         <RequestTabs />
         <RequestBar />
+        <ResponsePanel />
       </main>
     </div>
   )
