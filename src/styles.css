@@ -35,9 +35,31 @@ html, body, #root {
   margin: 0;
 }
 
+html, body {
+  overscroll-behavior: none;
+}
+
 #root {
   display: flex;
   flex-direction: column;
 }
 
 
+.cm-editor .cm-scroller::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+.cm-editor .cm-scroller::-webkit-scrollbar-track {
+  background-color: transparent;
+  border-left: 0.5px solid var(--border-color);
+}
+
+.cm-editor .cm-scroller::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-faded) 45%, transparent);
+  border-radius: 0;
+}
+
+.cm-editor .cm-scroller::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 60%, transparent);
+}

@@ -1,3 +1,6 @@
+import { flintEditorTheme } from "../../themes/flintEditorTheme";
+import CodeMirror from "@uiw/react-codemirror"
+import { json } from "@codemirror/lang-json"
 
 type ResponseViewerProps = {
     currentResponse: {
@@ -22,9 +25,24 @@ const ResponseViewer = ({currentResponse}: ResponseViewerProps) => {
     }
 
   return (
-    <div>
+    <div className="flex flex-col w-full flex-1 min-h-100">
+        <div className="flex justify-end ">
         <p>{currentResponse.status}</p>
-        <pre>{currentResponse.body}</pre>
+        </div>
+        <CodeMirror
+            value={formattedBody}
+            maxHeight="400px"
+            width="100%"
+            extensions={[json(), ...flintEditorTheme]}
+            editable={false}
+            basicSetup={{
+                lineNumbers: true,
+                foldGutter: true,
+                bracketMatching: true,
+                highlightActiveLine: false
+            }}
+
+        />
     </div>
   )
 }
