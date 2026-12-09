@@ -1,10 +1,13 @@
 use serde::Serialize;
+use std::time::Instant;
 
 
 #[derive(Serialize)]
 struct ApiResponse {
     status: u16,
     body: String,
+    time_ms: u64,
+    size_bytes: usize
 }
 
 #[tauri::command]
@@ -14,6 +17,11 @@ async fn send_http_request(
 ) -> Result<ApiResponse, String> {
     let method = reqwest::Method::from_bytes(method.as_bytes())
     .map_err(|error| error.to_string())?;
+
+
+    //Start before sending req 
+    let start_time = Instant::now();
+
 
     let response = reqwest::Client::new()
         .request(method, url)
@@ -28,9 +36,15 @@ async fn send_http_request(
         .await
         .map_err(|error| error.to_string())?;
 
+    let time_ms = start_time.elapsed().as_millis() as u64;
+
+    let size_bytes = body.len();
+
     Ok(ApiResponse {
         status,
         body,
+        time_ms,
+        size_bytes
     })
 }
 

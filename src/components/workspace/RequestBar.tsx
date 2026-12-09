@@ -9,6 +9,8 @@ import { useResponseStore } from "../../store/useResponseStore";
 type ApiResponse = {
   status: number,
   body: string,
+  time_ms: number,
+  size_bytes: number
 }
 
 const RequestBar = () => {
@@ -21,7 +23,7 @@ const RequestBar = () => {
 
   const currentTab = tabs.find((tab) => tab.id === activeTab);
 
-  const [showMethods, isshowMethod] = useState(false);
+  const [showMethods, setShowMethod] = useState(false);
 
   const methodInfo = HTTP_METHODS.find(
     (item) => item.method === currentTab?.method,
@@ -57,7 +59,7 @@ const RequestBar = () => {
         <div className="flex flex-1 min-w-0 gap-2 border p-2.5 border-(--border-focused) rounded-sm">
           <button
             type="button"
-            onClick={() => isshowMethod(!showMethods)}
+            onClick={() => setShowMethod(!showMethods)}
             className={`border-r border-(--border-color) shrink-0 flex items-center gap-10 pr-2 font-semibold text-sm ${methodInfo?.color}`}
           >
             {currentTab?.method}
@@ -91,7 +93,7 @@ const RequestBar = () => {
                         updateTab(currentTab.id, { method: item.method });
                       
 
-                      isshowMethod(false);
+                      setShowMethod(false);
                     }}
                     className={`${item.color} cursor-pointer font-semibold`}
                     key={item.method}
