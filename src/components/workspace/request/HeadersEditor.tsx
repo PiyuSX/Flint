@@ -49,7 +49,7 @@ const HeadersEditor = () => {
   };
 
   return (
-    <div className="w-full p-4">
+    <div className="w-full">
       <h2 className="text-[12px] text-(--text-muted)">Headers</h2>
       <form className="mt-1 border-l-[0.5px] border-t-[0.5px] border-(--border-color)">
         {rows.map((row, index) => (
