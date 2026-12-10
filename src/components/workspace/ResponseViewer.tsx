@@ -66,7 +66,7 @@ const ResponseViewer = ({ currentResponse }: ResponseViewerProps) => {
             </p>
           </div>
           <div>
-            <button onClick={() => handleCopy(currentResponse.body)}>
+            <button className="hover:scale-115" onClick={() => handleCopy(currentResponse.body)}>
             <IoCopySharp />
             </button>
           </div>
